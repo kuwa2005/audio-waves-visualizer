@@ -15,6 +15,7 @@ export const COLOR_PRESETS: ColorPreset[] = [
   { id: "sakura", name: "桜", colors: ["#ff8fab", "#ffd1dc", "#fff0f5"] },
   { id: "gold", name: "ゴールド", colors: ["#ffb300", "#fff3c4", "#ff8a3d"] },
   { id: "mono", name: "モノクロ", colors: ["#ffffff", "#9aa1b4", "#d6d9e0"] },
+  { id: "xmas", name: "クリスマス", colors: ["#ff2e3f", "#1fd16b", "#ffd23f"] },
 ];
 
 /** プリセットを、プラグインの色の項目（paletteKeys の順）に割り当てた値 */

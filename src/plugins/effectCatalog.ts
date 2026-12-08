@@ -104,7 +104,46 @@ export const kaleidoscopeMeta: EffectMeta = {
   ],
 };
 
-export const EFFECT_CATALOG: EffectMeta[] = [bloomMeta, rgbShiftMeta, zoomBlurMeta, glitchMeta, shakeMeta, flashMeta, vignetteMeta, vhsMeta, kaleidoscopeMeta];
+export const crossStarMeta: EffectMeta = {
+  id: "cross-star",
+  name: "クロスフィルター",
+  description: "明るい光から十字の光芒が伸びる（イルミネーションを撮った写真のように）。ビートで伸びる",
+  params: [
+    { key: "strength", label: "強さ", type: "number", min: 0, max: 2, step: 0.05, default: 0.6 },
+    { key: "length", label: "光芒の長さ", type: "number", min: 0.1, max: 1, step: 0.05, default: 0.35 },
+    {
+      key: "points",
+      label: "光芒の本数",
+      type: "select",
+      default: "4",
+      options: [
+        { value: "4", label: "4 本（十字）" },
+        { value: "6", label: "6 本（雪の結晶）" },
+        { value: "8", label: "8 本" },
+      ],
+    },
+    { key: "angle", label: "傾き", type: "number", min: 0, max: 90, step: 1, default: 20, unit: "°" },
+    { key: "threshold", label: "光芒が出る明るさ（高いほど明るい所だけ）", type: "number", min: 1, max: 4, step: 1, default: 2 },
+    { key: "beat", label: "ビートで伸びる", type: "number", min: 0, max: 1, step: 0.05, default: 0.5 },
+    { key: "color", label: "色付け", type: "color", default: "#ffffff" },
+  ],
+};
+
+export const frostMeta: EffectMeta = {
+  id: "frost",
+  name: "冬の窓辺",
+  description: "画面の縁に霜の結晶がつき、下に雪が積もる。積もった雪がビートできらめく",
+  params: [
+    { key: "frost", label: "霜の濃さ", type: "number", min: 0, max: 1, step: 0.05, default: 0.6 },
+    { key: "spread", label: "霜の広がり", type: "number", min: 0.05, max: 0.5, step: 0.01, default: 0.22 },
+    { key: "bank", label: "積もった雪の高さ", type: "number", min: 0, max: 0.3, step: 0.01, default: 0.07 },
+    { key: "glitter", label: "きらめき", type: "number", min: 0, max: 1, step: 0.05, default: 0.6 },
+    { key: "breath", label: "低音で霜が息づく", type: "number", min: 0, max: 1, step: 0.05, default: 0.3 },
+    { key: "tint", label: "霜の色", type: "color", default: "#dcefff" },
+  ],
+};
+
+export const EFFECT_CATALOG: EffectMeta[] = [bloomMeta, rgbShiftMeta, zoomBlurMeta, glitchMeta, shakeMeta, flashMeta, vignetteMeta, vhsMeta, kaleidoscopeMeta, crossStarMeta, frostMeta];
 
 // エフェクトには共通の「ビートへの感度」を先頭に付ける
 for (const m of EFFECT_CATALOG) if (!m.params.some((d) => d.key === BEAT_SENS_PARAM.key)) m.params.unshift(BEAT_SENS_PARAM);

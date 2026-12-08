@@ -1,6 +1,7 @@
 import { bloomMeta, flashMeta, FLASH_MIN_INTERVAL, glitchMeta, rgbShiftMeta, shakeMeta, zoomBlurMeta } from "./effectCatalog";
 import { mulberry32, smoothNoise } from "./rng";
 import { kaleidoscope, vhs, vignette } from "./effectsMore";
+import { crossStar, frost } from "./christmasEffects";
 import { num, str, type EffectPlugin } from "./types";
 
 /**
@@ -229,4 +230,6 @@ export const EFFECT_REGISTRY: Record<string, EffectPlugin> = {
   [vignette.id]: vignette,
   [vhs.id]: vhs,
   [kaleidoscope.id]: kaleidoscope,
+  [crossStar.id]: crossStar,
+  [frost.id]: frost,
 };

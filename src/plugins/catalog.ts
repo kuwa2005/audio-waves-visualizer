@@ -309,6 +309,92 @@ export const spectrogramMeta: PluginMeta = {
   },
 };
 
+/** クリスマスツリーの各部の位置（出力ピクセル座標）。描画と当たり判定で共通 */
+export function xmasTreeLayout(p: ParamValues, W: number, H: number) {
+  const treeH = H * 0.78 * num(p, "size", 0.8);
+  const treeW = treeH * 0.68;
+  const starR = treeH * 0.075;
+  const trunkH = treeH * 0.08;
+  const cx = W / 2;
+  // 星の上端〜幹の下端が画面の縦中央に来るように置く
+  const total = starR * 1.6 + treeH + trunkH;
+  const top = (H - total) / 2 + starR * 1.6;
+  return { cx, top, bottom: top + treeH, treeH, treeW, starR, trunkH };
+}
+
+export const xmasTreeMeta: PluginMeta = {
+  id: "xmas-tree",
+  name: "クリスマスツリー",
+  description: "電飾がスペアナになったツリー。下の段ほど低音、上の段ほど高音で光り、てっぺんの星はビートで輝く",
+  paletteKeys: ["colorA", "colorB", "colorC"],
+  params: [
+    { key: "size", label: "大きさ", type: "number", min: 0.3, max: 1.2, step: 0.01, default: 0.8 },
+    { key: "rows", label: "電飾の段数", type: "number", min: 6, max: 24, step: 1, default: 14 },
+    { key: "density", label: "電飾の密度", type: "number", min: 0.3, max: 2, step: 0.05, default: 1, unit: "×" },
+    { key: "body", label: "木の濃さ（0 で電飾だけ）", type: "number", min: 0, max: 1, step: 0.05, default: 0.85 },
+    { key: "tree", label: "木の色", type: "color", default: "#0f5c2e" },
+    { key: "colorA", label: "電飾の色 1", type: "color", default: "#ff3b4a" },
+    { key: "colorB", label: "電飾の色 2", type: "color", default: "#2dff9a" },
+    { key: "colorC", label: "電飾の色 3", type: "color", default: "#ffd23f" },
+    { key: "star", label: "星の色", type: "color", default: "#ffe27a" },
+    { key: "glow", label: "発光", type: "number", min: 0, max: 1, step: 0.05, default: 0.7 },
+    { key: "twinkle", label: "またたき", type: "number", min: 0, max: 1, step: 0.05, default: 0.35 },
+    { key: "garland", label: "金のモール", type: "boolean", default: true },
+  ],
+  bounds(p, W, H) {
+    const l = xmasTreeLayout(p, W, H);
+    const half = l.treeW / 2 + l.treeH * 0.04;
+    const top = l.top - l.starR * 1.6;
+    return { x: l.cx - half, y: top, w: half * 2, h: l.bottom + l.trunkH - top };
+  },
+};
+
+/** イルミネーションの電線の位置（出力ピクセル座標）。描画と当たり判定で共通 */
+export function stringLightsLayout(p: ParamValues, _W: number, H: number) {
+  const strands = Math.round(num(p, "strands", 2));
+  const top = H * num(p, "y", 0.08);
+  const gap = H * num(p, "gap", 0.14);
+  const sag = H * num(p, "sag", 0.1);
+  const bulbLen = (H / 1080) * 34 * num(p, "bulbSize", 1);
+  return { strands, top, gap, sag, bulbLen, bottom: top + (strands - 1) * gap + sag + bulbLen * 1.6 };
+}
+
+export const stringLightsMeta: PluginMeta = {
+  id: "string-lights",
+  name: "イルミネーション",
+  description: "画面を横切る電飾のガーランド。電球 1 つ 1 つが周波数に対応して光る。ビートで流れる・またたく動きにも切り替えられる",
+  paletteKeys: ["colorA", "colorB", "colorC", "colorD"],
+  params: [
+    {
+      key: "mode",
+      label: "光り方",
+      type: "select",
+      default: "spectrum",
+      options: [
+        { value: "spectrum", label: "スペアナ（電球ごとに周波数）" },
+        { value: "chase", label: "ビートで流れる" },
+        { value: "twinkle", label: "音量でまたたく" },
+      ],
+    },
+    { key: "strands", label: "電線の本数", type: "number", min: 1, max: 4, step: 1, default: 2 },
+    { key: "bulbs", label: "電球の数（1 本あたり）", type: "number", min: 8, max: 64, step: 1, default: 28 },
+    { key: "swags", label: "たるみの数", type: "number", min: 1, max: 4, step: 1, default: 2 },
+    { key: "y", label: "位置（縦）", type: "number", min: 0, max: 0.8, step: 0.01, default: 0.08 },
+    { key: "gap", label: "電線の間隔", type: "number", min: 0.04, max: 0.3, step: 0.01, default: 0.14 },
+    { key: "sag", label: "たるみの深さ", type: "number", min: 0, max: 0.3, step: 0.01, default: 0.1 },
+    { key: "bulbSize", label: "電球の大きさ", type: "number", min: 0.4, max: 2.5, step: 0.05, default: 1, unit: "×" },
+    { key: "colorA", label: "電球の色 1", type: "color", default: "#ff3b4a" },
+    { key: "colorB", label: "電球の色 2", type: "color", default: "#2dff9a" },
+    { key: "colorC", label: "電球の色 3", type: "color", default: "#ffd23f" },
+    { key: "colorD", label: "電球の色 4", type: "color", default: "#3b8bff" },
+    { key: "glow", label: "発光", type: "number", min: 0, max: 1, step: 0.05, default: 0.75 },
+  ],
+  bounds(p, W, H) {
+    const l = stringLightsLayout(p, W, H);
+    return { x: 0, y: Math.max(0, l.top - l.bulbLen), w: W, h: l.bottom - Math.max(0, l.top - l.bulbLen) };
+  },
+};
+
 // ---- 環境演出（画面全体に重ねる雰囲気づくり） ----
 
 export const spaceMeta: PluginMeta = {
@@ -562,6 +648,8 @@ export const CATALOG: PluginMeta[] = [
   radialBarsMeta,
   oscilloscopeMeta,
   spectrogramMeta,
+  xmasTreeMeta,
+  stringLightsMeta,
   spaceMeta,
   starrySkyMeta,
   sparkleMeta,

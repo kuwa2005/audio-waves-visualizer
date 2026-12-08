@@ -423,9 +423,9 @@ describe("AAC 互換モードの頭合わせ", () => {
 import { COLOR_PRESETS, matchingPreset, presetParams } from "../plugins/palettes";
 
 describe("配色プリセット", () => {
-  it("has 10 presets with valid colors", () => {
-    expect(COLOR_PRESETS).toHaveLength(10);
-    expect(new Set(COLOR_PRESETS.map((p) => p.id)).size).toBe(10);
+  it("has 11 presets with valid colors", () => {
+    expect(COLOR_PRESETS).toHaveLength(11);
+    expect(new Set(COLOR_PRESETS.map((p) => p.id)).size).toBe(11);
     for (const p of COLOR_PRESETS) for (const c of p.colors) expect(c).toMatch(/^#[0-9a-f]{6}$/);
   });
   it("every layer with two or more color params offers presets, and the keys are color params", () => {
